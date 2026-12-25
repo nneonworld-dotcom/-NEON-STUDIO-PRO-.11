@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEON STUDIO PRO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#07111f;color:#edf6ff;font-family:Arial,sans-serif}
+header{padding:22px;background:#0c1c30;border-bottom:1px solid #174b77}
+.logo{font-size:25px;font-weight:bold;color:#40baff}
+header p{color:#9bb5ca;margin-bottom:0}
+main{max-width:1100px;margin:auto;padding:20px}
+h2{color:#54c4ff}
+.welcome{background:linear-gradient(120deg,#102e50,#104c75);padding:25px;border-radius:18px;margin-bottom:20px}
+.welcome h1{font-size:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.card{background:#102238;border:1px solid #204361;border-radius:14px;padding:18px}
+.card h3{color:#55c6ff}
+.card p{color:#a9bfd1;line-height:1.6}
+button,.upload{background:#087fbd;color:white;border:0;padding:12px 17px;border-radius:9px;cursor:pointer;font-size:15px}
+button:hover,.upload:hover{background:#10a5ed}
+.workspace{background:#102238;padding:20px;border-radius:14px;margin-top:20px}
+input,textarea{width:100%;background:#071827;color:white;border:1px solid #31516b;padding:12px;border-radius:8px;margin:8px 0 14px}
+textarea{min-height:100px;resize:vertical}
+#preview{width:100%;max-height:350px;object-fit:contain;margin-top:15px;border-radius:10px}
+#message{color:#61d5a0}
+footer{text-align:center;color:#7894aa;padding:25px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">⚡ NEON STUDIO PRO</div>
+ <p>استوديو الإبداع والذكاء الاصطناعي</p>
+</header>
+
+<main>
+ <section class="welcome">
+  <h1>مرحباً بك في عالم نيون!</h1>
+  <p>مساحتك لإنشاء الفيديوهات التعليمية والرسوم والمشاهد الإبداعية.</p>
+  <button onclick="document.getElementById('workspace').scrollIntoView({behavior:'smooth'})">ابدأ مشروعك</button>
+ </section>
+
+ <h2>أقسام الاستوديو</h2>
+ <section class="grid">
+  <div class="card">
+   <h3>🤖 استوديو الشخصيات</h3>
+   <p>مساحة لتجهيز شخصيات نيون وتعابيرها.</p>
+   <button onclick="openSection('الشخصيات')">فتح القسم</button>
+  </div>
+  <div class="card">
+   <h3>🎨 استوديو الرسوم</h3>
+   <p>تنظيم الرسومات والمشاهد التعليمية.</p>
+   <button onclick="openSection('الرسوم')">فتح القسم</button>
+  </div>
+  <div class="card">
+   <h3>🎙️ استوديو الصوت</h3>
+   <p>تجهيز ملفات الصوت لمشاريع الفيديو.</p>
+   <button onclick="openSection('الصوت')">فتح القسم</button>
+  </div>
+  <div class="card">
+   <h3>🎬 استوديو الفيديو</h3>
+   <p>معاينة ملفات الفيديو وتجهيز المشروع.</p>
+   <button onclick="openSection('الفيديو')">فتح القسم</button>
+  </div>
+  <div class="card">
+   <h3>🧠 المساعد الذكي</h3>
+   <p>مساحة لكتابة أفكارك وتعليمات المشروع.</p>
+   <button onclick="openSection('المساعد الذكي')">فتح القسم</button>
+  </div>
+  <div class="card">
+   <h3>📁 ملفاتي</h3>
+   <p>اختر ملفاتك المحلية لمعاينتها داخل الاستوديو.</p>
+   <button onclick="document.getElementById('files').click()">اختيار ملف</button>
+  </div>
+ </section>
+
+ <section class="workspace" id="workspace">
+  <h2 id="sectionTitle">مساحة العمل</h2>
+  <label>اسم المشروع</label>
+  <input id="projectName" placeholder="مثلاً: كيف تعمل الكهرباء؟">
+  <label>ماذا تريد أن تنشئ؟</label>
+  <textarea id="idea" placeholder="اكتب فكرة الفيديو أو تعليمات المشروع..."></textarea>
+  <label class="upload">
+   📂 اختر صورة أو صوتاً أو فيديو
+   <input id="files" type="file" accept="image/*,video/*,audio/*" hidden onchange="previewFile(event)">
+  </label>
+  <div id="fileArea"></div>
+  <p id="message"></p>
+  <button onclick="saveProject()">حفظ بيانات المشروع</button>
+ </section>
+</main>
+
+<footer>NEON STUDIO PRO © 2026 | عالم نيون</footer>
+
+<script>
+function openSection(name){
+ document.getElementById('sectionTitle').textContent='قسم '+name;
+ document.getElementById('workspace').scrollIntoView({behavior:'smooth'});
+}
+function previewFile(event){
+ const file=event.target.files[0];
+ if(!file)return;
+ const url=URL.createObjectURL(file);
+ const area=document.getElementById('fileArea');
+ area.innerHTML='';
+ let element;
+ if(file.type.startsWith('image/')){
+  element=document.createElement('img');
+  element.id='preview';
+  element.src=url;
+ }else if(file.type.startsWith('video/')){
+  element=document.createElement('video');
+  element.id='preview';
+  element.src=url;
+  element.controls=true;
+ }else if(file.type.startsWith('audio/')){
+  element=document.createElement('audio');
+  element.src=url;
+  element.controls=true;
+ }else{
+  area.textContent='تم اختيار الملف: '+file.name;
+  return;
+ }
+ area.appendChild(element);
+ document.getElementById('message').textContent='تم اختيار الملف بنجاح.';
+}
+function saveProject(){
+ const name=document.getElementById('projectName').value.trim();
+ const idea=document.getElementById('idea').value.trim();
+ if(!name){
+  alert('اكتب اسم المشروع أولاً.');
+  return;
+ }
+ const data={name:name,idea:idea,date:new Date().toLocaleString('ar')};
+ try{
+  localStorage.setItem('neon-project',JSON.stringify(data));
+  document.getElementById('message').textContent='تم حفظ بيانات المشروع على هذا الجهاز!';
+ }catch(e){
+  document.getElementById('message').textContent='تعذر الحفظ في هذا المتصفح.';
+ }
+}
+</script>
+</body>
+</html>
